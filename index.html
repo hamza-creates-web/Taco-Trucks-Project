@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taco Amigo | Authentic Street Food</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌮 Taco Amigo</div>
+        <button class="cart-btn" onclick="toggleCart()">
+            Your Order <span id="cart-count" class="cart-count">0</span>
+        </button>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Authentic Street Tacos</h1>
+            <p>Order online. Skip the line. Pick up at the truck.</p>
+        </div>
+    </section>
+
+    <div class="section-header">
+        <h2>🔥 Today's Menu</h2>
+    </div>
+
+    <div class="controls">
+        <button class="filter-btn active" onclick="filterProducts('all')">Full Menu</button>
+        <button class="filter-btn" onclick="filterProducts('tacos')">Tacos</button>
+        <button class="filter-btn" onclick="filterProducts('burritos')">Burritos</button>
+        <button class="filter-btn" onclick="filterProducts('sides')">Sides & Drinks</button>
+    </div>
+
+    <main class="products-container" id="products-container">
+        </main>
+    
+    <div class="modal-overlay" id="cart-overlay">
+        <div class="modal cart-modal-side">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>🌯 Your Pickup Order</h2>
+            <div id="cart-items" style="margin-top: 20px;">
+                <p>Your order is empty.</p>
+            </div>
+            <div style="margin-top: 2rem; text-align: right;">
+                <span style="font-size: 1.2rem;">Total:</span>
+                <span id="cart-total" style="font-size: 1.8rem; font-weight: 900; color: var(--primary);">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Place Pickup Order</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal" style="text-align: center;">
+            <span class="close-btn" onclick="closeQRModal()">&times;</span>
+            <h2 style="color: var(--primary)">📱 Scan for Menu</h2>
+            <p>Point your phone camera here to open the digital menu.</p>
+            
+            <div id="qrcode-container"></div>
+            
+            <p style="font-size: 0.9rem; color: var(--gray);">Owner Tip: Print this out and tape it to your truck window!</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Taco Amigo Food Truck. Open Daily 11AM - 9PM.</p>
+        <button class="qr-trigger-btn" onclick="showQRModal()">
+            <span>📱</span> Get Menu QR Code
+        </button>
+    </footer>
+
+   
+    <script src="script.js"></script>
+</body>
+</html>
